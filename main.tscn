@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://c87bvs1s0tg8m"]
 
+[ext_resource type="Texture2D" uid="uid://bdjb5fmw0mxeo" path="res://Assets/Map/origmaps_2x.png" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cditxagcrmgo6" path="res://player.tscn" id="1_ig7tw"]
 
 [node name="main" type="Node" unique_id=532575782]
 
+[node name="ArenaMap" type="Sprite2D" parent="." unique_id=1996081222]
+texture_filter = 1
+texture = ExtResource("1_0xm2m")
+centered = false
+region_enabled = true
+region_rect = Rect2(464.74634, 48.09398, 450.7539, 498.30933)
+
+[node name="MapCollisions" type="StaticBody2D" parent="." unique_id=456388532]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MapCollisions" unique_id=303979633]
+polygon = PackedVector2Array(1, 49, 1, 156, 80, 159, 82, 209, 0, 210, 1, 255, 82, 254, 82, 308, 4, 308, 4, 400, 34, 401, 4, 401, 4, 493, 446, 495, 444, 400, 415, 401, 444, 398, 443, 307, 366, 308, 366, 252, 449, 254, 447, 211, 366, 212, 364, 155, 444, 155, 445, 6, 223, 6, 223, 65, 221, 2, 1, 2)
+
 [node name="CharacterBody2D" parent="." unique_id=388602037 instance=ExtResource("1_ig7tw")]
-position = Vector2(588, 335)
+position = Vector2(222, 516)
