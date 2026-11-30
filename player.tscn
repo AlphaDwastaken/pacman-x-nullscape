@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cditxagcrmgo6"]
+
+[ext_resource type="Texture2D" uid="uid://h71ud3s8c8n3" path="res://Assets/Pacman/Pacman_02.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://e8s0m3xnso0i" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mq8aq"]
+radius = 12.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=388602037]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676693720]
+shape = SubResource("CircleShape2D_mq8aq")
+
+[node name="Pacman02" type="Sprite2D" parent="." unique_id=861460716]
+scale = Vector2(2, 2)
+texture = ExtResource("1_4flbx")
