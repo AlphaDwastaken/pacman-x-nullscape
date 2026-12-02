@@ -1,12 +1,26 @@
 extends CharacterBody2D
 
 @export var speed: float = 200.0
+
+var arcade_curse_active: bool = false
 var current_direction: Vector2 = Vector2.ZERO
-var next_direction: Vector2 = Vector2.ZERO
 
 # Basic movement
 func _physics_process(_delta: float) -> void:
+	if arcade_curse_active:
+		_move_arcade()
+	else:
+		_move_free_roam()
 	
+func _move_free_roam() -> void:
+	var direction := Input.get_vector("left", "right", "up", "down")
+	if direction != Vector2.ZERO:
+		rotation = direction.angle()
+	velocity = direction * speed
+	move_and_slide()
+
+func _move_arcade() -> void:
+	# Non-hold controls
 	if Input.is_action_just_pressed("up"):
 		current_direction = Vector2.UP
 	if Input.is_action_just_pressed("down"):
@@ -19,12 +33,7 @@ func _physics_process(_delta: float) -> void:
 	# Rotation
 	if current_direction != Vector2.ZERO:
 		rotation = current_direction.angle()
-	
-	# Buffer Attempt
-	if next_direction != Vector2.ZERO and next_direction != current_direction:
-		if not test_move(global_transform, next_direction * 4.0):
-			current_direction = next_direction
-	
+		
 	# Update velocity
 	velocity = current_direction * speed
 	move_and_slide()
