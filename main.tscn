@@ -140,21 +140,22 @@ height = 50.0
 size = Vector2(28, 8)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_mq8aq"]
-vertices = PackedVector2Array(438.96875, 487.9375, 10.96875, 486.04688, 10.0234375, 10.96875, 438.02344, 10.0234375)
+vertices = PackedVector2Array(462.8828, 508.96875, 10.96875, 508.02344, 10.0234375, 10.96875, 458.10938, 10.0234375)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-2, -1, -1, 498, 451, 500, 450, -2)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2, -1, -1, 520, 475, 521, 470, -2)])
 parsed_geometry_type = 1
-agent_radius = 12.0
+agent_radius = 8.0
 
 [node name="main" type="Node" unique_id=532575782]
 script = ExtResource("1_lquwl")
+orb_scene = ExtResource("4_1bvp3")
 
 [node name="ArenaMap" type="Sprite2D" parent="." unique_id=1996081222]
 texture_filter = 1
 texture = ExtResource("1_0xm2m")
 centered = false
 region_enabled = true
-region_rect = Rect2(464.74634, 48.09398, 450.7539, 498.30933)
+region_rect = Rect2(464.746, 48.094, 450, 500)
 
 [node name="MapCollisions" type="StaticBody2D" parent="ArenaMap" unique_id=456388532]
 
@@ -320,6 +321,7 @@ position = Vector2(224, 206)
 shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="MazeNavRegion" type="NavigationRegion2D" parent="ArenaMap" unique_id=1516416807]
+position = Vector2(-12, -9)
 navigation_polygon = SubResource("NavigationPolygon_mq8aq")
 
 [node name="Player" parent="." unique_id=388602037 instance=ExtResource("1_ig7tw")]
@@ -328,5 +330,5 @@ position = Vector2(225, 280)
 [node name="Enemy" parent="." unique_id=1188161007 instance=ExtResource("3_h2yge")]
 position = Vector2(224, 232)
 
-[node name="VoidOrb" parent="." unique_id=958343933 instance=ExtResource("4_1bvp3")]
-position = Vector2(217, 473)
+[node name="Orbs" type="Node2D" parent="." unique_id=58631173]
+z_index = 5

@@ -5,20 +5,25 @@ extends CharacterBody2D
 var arcade_curse_active: bool = false
 var current_direction: Vector2 = Vector2.ZERO
 
-# Basic movement
+# Movement
 func _physics_process(_delta: float) -> void:
 	if arcade_curse_active:
 		_move_arcade()
 	else:
 		_move_free_roam()
-	
+
+# Hold to move
 func _move_free_roam() -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
+	
+	# Rotation
 	if direction != Vector2.ZERO:
 		rotation = direction.angle()
+	
 	velocity = direction * speed
 	move_and_slide()
 
+# Pacman arcade movement for later use
 func _move_arcade() -> void:
 	# Non-hold controls
 	if Input.is_action_just_pressed("up"):

@@ -9,6 +9,7 @@ func _ready() -> void:
 	# Find Player in player group
 	target_player = get_tree().get_first_node_in_group("player")
 	
+	# Activates _update_target_location every 0.25 seconds 
 	var path_timer := Timer.new()
 	path_timer.wait_time = 0.25
 	path_timer.autostart = true
@@ -21,6 +22,7 @@ func _update_target_location() -> void:
 		nav_agent.target_position = target_player.global_position
 
 func _physics_process(_delta: float) -> void:
+	# Detect if it has reached player's position (never)
 	if nav_agent.is_navigation_finished():
 		return
 		
