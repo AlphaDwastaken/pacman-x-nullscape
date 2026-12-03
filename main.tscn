@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bdjb5fmw0mxeo" path="res://Assets/Map/origmaps_2x.png" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cditxagcrmgo6" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://ina5lp316r7w" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ccyg2xv8six3d" path="res://enemy.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c2hjhwxkva3f1" path="res://void_orb.tscn" id="4_1bvp3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0xm2m"]
 radius = 15.000004
@@ -90,9 +93,6 @@ height = 102.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
 size = Vector2(32, 7)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
-size = Vector2(28, 8)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweqy"]
 size = Vector2(32, 8)
 
@@ -136,7 +136,18 @@ height = 50.0
 radius = 6.0
 height = 50.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(28, 8)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_mq8aq"]
+vertices = PackedVector2Array(438.96875, 487.9375, 10.96875, 486.04688, 10.0234375, 10.96875, 438.02344, 10.0234375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2, -1, -1, 498, 451, 500, 450, -2)])
+parsed_geometry_type = 1
+agent_radius = 12.0
+
 [node name="main" type="Node" unique_id=532575782]
+script = ExtResource("1_lquwl")
 
 [node name="ArenaMap" type="Sprite2D" parent="." unique_id=1996081222]
 texture_filter = 1
@@ -249,10 +260,6 @@ shape = SubResource("CapsuleShape2D_ryguw")
 position = Vector2(192, 206)
 shape = SubResource("RectangleShape2D_hqtel")
 
-[node name="GateCollision" type="CollisionShape2D" parent="ArenaMap/MapCollisions" unique_id=1847926899]
-position = Vector2(224, 206)
-shape = SubResource("RectangleShape2D_i3pqv")
-
 [node name="CollisionShape2D21" type="CollisionShape2D" parent="ArenaMap/MapCollisions" unique_id=354383761]
 position = Vector2(256, 206)
 shape = SubResource("RectangleShape2D_sweqy")
@@ -305,5 +312,21 @@ shape = SubResource("CapsuleShape2D_htxhm")
 position = Vector2(450.85492, 239.63666)
 polygon = PackedVector2Array(-444.85492, 244.36334, -437.85492, 251.36334, -14.854919, 251.36334, -8.854919, 245.36334, -8.854919, 173.36334, -14.854919, 167.36334, -36.85492, 167.36334, -40.85492, 163.36334, -40.85492, 158.36334, -36.85492, 155.36334, -14.854919, 155.36334, -8.854919, 149.36334, -8.854919, 77.36334, -14.854919, 71.36334, -84.85492, 71.36334, -88.85492, 67.36334, -88.85492, 14.363342, -84.85492, 11.363342, -2.8549194, 11.363342, -2.8549194, -24.636658, -84.85492, -24.636658, -88.85492, -28.636658, -88.85492, -80.63666, -84.85492, -84.63666, -15.854919, -84.63666, -8.854919, -90.63666, -8.854919, -226.63666, -14.854919, -232.63666, -213.85492, -232.63666, -219.85492, -226.63666, -220.85492, -222.63666, -220.85492, -172.63666, -223.85492, -168.63666, -228.85492, -168.63666, -232.85492, -172.63666, -232.85492, -226.63666, -238.85492, -232.63666, -436.85492, -232.63666, -442.85492, -229.63666, -444.85492, -223.63666, -444.85492, -92.63666, -440.85492, -86.63666, -436.85492, -84.63666, -367.85492, -84.63666, -364.85492, -80.63666, -364.85492, -28.636658, -368.85492, -24.636658, -450.85492, -24.636658, -449.85492, 11.363342, -368.85492, 11.363342, -364.85492, 14.363342, -364.85492, 66.36334, -367.85492, 71.36334, -436.85492, 71.36334, -442.85492, 74.36334, -444.85492, 79.36334, -444.85492, 148.36334, -439.85492, 154.36334, -436.85492, 155.36334, -415.85492, 155.36334, -412.85492, 158.36334, -412.85492, 164.36334, -416.85492, 167.36334, -437.85492, 167.36334, -442.85492, 170.36334, -444.85492, 175.36334, -444.85492, 244.36334, -450.85492, 234.36334, -451.85492, -7.6366577, -450.85492, -58.636658, -449.85492, -238.63666, -3.8549194, -238.63666, -1.8549194, -7.6366577, -2.8549194, 56.363342, -2.8549194, 257.36334, -450.85492, 257.36334, -450.85492, 234.36334)
 
-[node name="CharacterBody2D" parent="." unique_id=388602037 instance=ExtResource("1_ig7tw")]
+[node name="Gate" type="StaticBody2D" parent="ArenaMap/MapCollisions" unique_id=1507047630]
+collision_layer = 2
+
+[node name="GateCollision" type="CollisionShape2D" parent="ArenaMap/MapCollisions/Gate" unique_id=1847926899]
+position = Vector2(224, 206)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="MazeNavRegion" type="NavigationRegion2D" parent="ArenaMap" unique_id=1516416807]
+navigation_polygon = SubResource("NavigationPolygon_mq8aq")
+
+[node name="Player" parent="." unique_id=388602037 instance=ExtResource("1_ig7tw")]
 position = Vector2(225, 280)
+
+[node name="Enemy" parent="." unique_id=1188161007 instance=ExtResource("3_h2yge")]
+position = Vector2(224, 232)
+
+[node name="VoidOrb" parent="." unique_id=958343933 instance=ExtResource("4_1bvp3")]
+position = Vector2(217, 473)

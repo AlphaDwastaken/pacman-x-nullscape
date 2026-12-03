@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c2hjhwxkva3f1"]
+
+[ext_resource type="Texture2D" uid="uid://b8j4ua603t5i5" path="res://Assets/Pellet/Pellet_Medium.png" id="1_j7rx7"]
+[ext_resource type="Script" uid="uid://dmq7sqp1a747j" path="res://void_orb.gd" id="1_rpni7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mq8aq"]
+radius = 8.0
+
+[node name="VoidOrb" type="Area2D" unique_id=958343933]
+script = ExtResource("1_rpni7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1291117750]
+shape = SubResource("CircleShape2D_mq8aq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1272910749]
+modulate = Color(1, 1, 0, 1)
+texture = ExtResource("1_j7rx7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ccyg2xv8six3d"]
+
+[ext_resource type="Script" uid="uid://cn2bi2bbh81tv" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://bwh3pnp6rcycn" path="res://Assets/Ghost/Ghost_Body_01.png" id="1_7k104"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mq8aq"]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1188161007 groups=["player"]]
+motion_mode = 1
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=702307934]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("1_7k104")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=655724082]
+shape = SubResource("CircleShape2D_mq8aq")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1525768794]
